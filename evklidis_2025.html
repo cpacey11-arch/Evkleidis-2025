@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μικρός Ευκλείδης 2025 — ΣΤ΄ Δημοτικού</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
+:root{--navy:#4a1e2e;--gold:#c8901a;--gold-light:#fef3d8;--green:#166534;--green-bg:#dcfce7;--red:#991b1b;--red-bg:#fee2e2;--blue:#1e40af;--blue-bg:#eff6ff;--gray-100:#f8f7f5;--gray-200:#eeece8;--gray-300:#d1cfc9;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;--r-md:10px;--r-lg:14px;--shadow:0 1px 3px rgba(0,0,0,0.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--gray-100);color:var(--gray-900);min-height:100vh}
+header{background:var(--navy);color:#fff;padding:1.25rem 1rem;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+header h1{font-size:1.1rem;font-weight:700}header p{font-size:0.78rem;opacity:0.75;margin-top:2px}
+.scorebar{background:#fff;border-bottom:1px solid var(--gray-200);display:flex;justify-content:center}
+.scorecard{flex:1;max-width:110px;padding:0.6rem 0.4rem;text-align:center;border-right:1px solid var(--gray-200)}
+.scorecard:last-child{border-right:none}
+.scorecard .num{font-size:1.3rem;font-weight:700}.scorecard .num.c{color:var(--green)}.scorecard .num.w{color:var(--red)}.scorecard .num.t{color:var(--navy)}
+.scorecard .lbl{font-size:0.68rem;color:var(--gray-500)}
+.prog-wrap{background:var(--gray-200);height:4px}.prog-bar{height:100%;background:var(--gold);transition:width .4s;width:0%}
+.container{max-width:700px;margin:0 auto;padding:1.25rem 0.75rem 3rem}
+.qcard{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r-lg);padding:1rem 1.1rem;margin-bottom:0.85rem;box-shadow:var(--shadow)}
+.qhead{display:flex;align-items:center;gap:8px;margin-bottom:0.5rem}
+.qnum-badge{font-size:0.7rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--navy);color:#fff}
+.qtext{font-size:0.9rem;line-height:1.65;margin-bottom:0.8rem}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt-btn{padding:8px 13px;border-radius:var(--r-md);border:1.5px solid var(--gray-200);background:var(--gray-100);cursor:pointer;font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:500;text-align:left;color:var(--gray-700);transition:all .15s}
+.opt-btn:hover:not(:disabled){background:#fff;border-color:var(--navy);color:var(--navy)}
+.opt-btn.correct{background:var(--green-bg);border-color:var(--green);color:var(--green);font-weight:700}
+.opt-btn.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.opt-btn:disabled{cursor:default}
+.open-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.open-row input{flex:1;min-width:130px;padding:8px 11px;border-radius:var(--r-md);border:1.5px solid var(--gray-300);background:var(--gray-100);font-family:'Nunito',sans-serif;font-size:0.85rem;color:var(--gray-900)}
+.open-row input:focus{outline:none;border-color:var(--navy);background:#fff}
+.open-row input:disabled{opacity:.6}
+.check-btn{padding:8px 16px;border-radius:var(--r-md);border:none;background:var(--navy);color:#fff;font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.check-btn:hover{opacity:.85}.check-btn:disabled{opacity:.5;cursor:default}
+.feedback{display:none;margin-top:7px;padding:7px 11px;border-radius:var(--r-md);font-size:0.8rem;font-weight:600}
+.feedback.ok{display:block;background:var(--green-bg);color:var(--green);border:1px solid #86efac}
+.feedback.err{display:block;background:var(--red-bg);color:var(--red);border:1px solid #fca5a5}
+.hint-row{margin-top:8px}
+.hint-btn{background:none;border:none;font-family:'Nunito',sans-serif;font-size:0.76rem;color:var(--blue);cursor:pointer;padding:0;font-weight:600}
+.hint-btn::before{content:'💡 '}
+.hint-content{display:none;margin-top:5px;padding:8px 11px;background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:var(--r-md);font-size:0.8rem;color:var(--blue);line-height:1.55}
+.hint-content.show{display:block}
+.note{font-size:0.78rem;color:var(--gray-500);font-style:italic;margin-bottom:0.75rem;padding:6px 10px;background:var(--gold-light);border-radius:var(--r-md);border:1px solid #fde68a}
+.reset-wrap{text-align:center;margin-top:1.5rem}
+.reset-btn{padding:9px 22px;border-radius:99px;border:1.5px solid var(--gray-300);background:#fff;font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:700;color:var(--gray-700);cursor:pointer}
+.reset-btn:hover{border-color:var(--navy);color:var(--navy)}
+footer{text-align:center;font-size:0.72rem;color:var(--gray-500);padding:1rem;border-top:1px solid var(--gray-200);background:#fff;margin-top:1rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Μικρός Ευκλείδης — 19ος Διαγωνισμός 2025</h1>
+  <p>ΣΤ΄ Τάξη Δημοτικού · Παιχνίδι και Μαθηματικά · 4-4-2025</p>
+</header>
+<div class="scorebar">
+  <div class="scorecard"><div class="num c" id="sc-c">0</div><div class="lbl">Σωστά</div></div>
+  <div class="scorecard"><div class="num w" id="sc-w">0</div><div class="lbl">Λάθη</div></div>
+  <div class="scorecard"><div class="num t" id="sc-t">0</div><div class="lbl">Σύνολο</div></div>
+  <div class="scorecard"><div class="num t" id="sc-p">0%</div><div class="lbl">Επιτυχία</div></div>
+</div>
+<div class="prog-wrap"><div class="prog-bar" id="prog"></div></div>
+<div class="container" id="main"></div>
+
+<script>
+const QS=[
+  {n:2,type:"mc",text:"Ο αριθμός 67.008 είναι ίσος με:",opts:["(6×10⁴)+(7×10²)+8","(6×10⁴)+(7×10³)+8","(6×10³)+(7×10)+8","(6×10³)+(7×10²)+8"],ans:1,hint:"67.008 = 60.000+7.000+8 = 6×10.000+7×1.000+8 = 6×10⁴+7×10³+8"},
+  {n:3,type:"open",text:"Αν τρίγωνο + κύκλος = 18 και 3 κύκλοι + τρίγωνο = 32, τι ισούται ο κύκλος;",ans:["7"],hint:"Αφαιρώ τις εξισώσεις: 2 κύκλοι = 14 → κύκλος=7. Τρίγωνο=18-7=11. Έλεγχος: 3×7+11=32 ✓"},
+  {n:4,type:"mc",text:"Η Άννα μέτρησε με χάρακα (0-10 εκ.) το μήκος μαύρης κορδέλας που ξεκινά από το 0 και φτάνει λίγο πριν το 8,5. Πόσο είναι το μήκος της κορδέλας;",opts:["0,83μ.","0,83εκ.","83χιλ.","83εκ."],ans:2,hint:"Το χάρακι δείχνει περίπου 8,3εκ. = 83χιλιοστά."},
+  {n:5,type:"mc",text:"Από το διάγραμμα κυλικείου: Πόσα περισσότερα κουλούρια από χυμούς πουλήθηκαν κατά τις 5 ημέρες;",opts:["10","20","30","40"],ans:2,hint:"Άθροισε κουλούρια και χυμούς για κάθε μέρα από το διάγραμμα. Η διαφορά είναι 30."},
+  {n:6,type:"open",text:"Παιδιά γύρω από στρογγυλό τραπέζι. Πέτρος στην καρέκλα 5, Χριστίνα (απέναντι) στην καρέκλα 17. Πόσα παιδιά είναι συνολικά στην τάξη;",ans:["24"],hint:"Από καρέκλα 5 ως 17: 11 ενδιάμεσες. Από 17 ως 5: άλλες 11. Συν οι 2 καρέκλες (5 και 17): 11+11+2=24."},
+  {n:7,type:"open",text:"Μοτίβο εξαγώνων: 1ος=6, 2ος=11, 3ος=16 ξυλάκια. Πόσα ξυλάκια χρειάζεται ο 5ος όρος;",ans:["26"],hint:"Κάθε νέος όρος προσθέτει 5 ξυλάκια. Τύπος: 6+(n-1)×5. Για n=5: 6+4×5=26."},
+  {n:7,type:"open",text:"Από το ίδιο μοτίβο εξαγώνων: Πόσα ξυλάκια χρειάζεται ο 10ος όρος;",ans:["51"],hint:"Τύπος: 6+(n-1)×5. Για n=10: 6+9×5=51."},
+  {n:8,type:"open",text:"Ορθογώνιο Ζ: εμβαδόν = μισό αθροίσματος 5 ίδιων ορθογωνίων (6εκ.×4εκ.). Ποιο είναι το πλάτος του Ζ αν το μήκος του είναι 20εκ. (γράψε μόνο τον αριθμό σε εκ.);",ans:["3"],hint:"Κάθε ορθογώνιο: 6×4=24τ.εκ. Σύνολο 5: 120τ.εκ. Εμβαδόν Ζ: 60τ.εκ. Πλάτος: 60÷20=3εκ."},
+  {n:9,type:"open",text:"Κωμόπολη: άνδρες=2/5 κατοίκων, γυναίκες=3/8. Άνδρες-γυναίκες=30. Πόσα είναι τα παιδιά;",ans:["270"],hint:"Διαφορά: 2/5-3/8=1/40. Άρα 1/40×Σ=30 → Σ=1200. Παιδιά: 9/40×1200=270."},
+  {n:10,type:"open",text:"Αγώνας: 2 ομάδες, πόντοι μεταξύ 45-60. Ομάδα Α: πρώτος αριθμός, αν αντιστραφούν τα ψηφία → διαιρείται με 2. Ομάδα Β: πρώτος αριθμός, αν αντιστραφούν → διαιρείται με 7. Πόσοι πόντοι σημείωσε η ομάδα Α;",ans:["47"],hint:"Πρώτοι μεταξύ 45-60: 47,53,59. Αντιστροφές: 74,35,95. Με 2: 74 (→47). Με 7: 35 (→53). Ομάδα Α=47."}
+];
+
+let cor=0,wr=0,ans=0;const TOTAL=QS.length;
+function norm(s){return String(s).trim().replace(',','.').replace(/\s/g,'').toLowerCase();}
+function buildUI(){
+  const main=document.getElementById('main');main.innerHTML='';
+  const note=document.createElement('div');note.className='note';
+  note.textContent='Θέμα 1 (χρωματισμός για συμμετρία) και Θέμα 5 μέρος 2 δεν ελέγχονται online.';
+  main.appendChild(note);
+  QS.forEach((q,qi)=>{
+    const qid='q'+qi;const card=document.createElement('div');card.className='qcard';
+    card.innerHTML=`<div class="qhead"><span class="qnum-badge">Θέμα ${q.n}${q.n===7&&qi===5?' (5ος όρος)':q.n===7&&qi===6?' (10ος όρος)':''}</span></div><div class="qtext">${q.text}</div>`;
+    if(q.type==='mc'){
+      const opts=document.createElement('div');opts.className='opts';
+      q.opts.forEach((opt,oi)=>{const btn=document.createElement('button');btn.className='opt-btn';btn.textContent=String.fromCharCode(945+oi)+') '+opt;btn.onclick=()=>doMC(qid,oi,q.ans,opts);opts.appendChild(btn);});
+      card.appendChild(opts);
+    } else {
+      const row=document.createElement('div');row.className='open-row';
+      const inp=document.createElement('input');inp.type='text';inp.placeholder='Η απάντησή σου...';inp.id='inp_'+qid;inp.onkeydown=e=>{if(e.key==='Enter')doOpen(qid,q.ans);};
+      const btn=document.createElement('button');btn.className='check-btn';btn.id='cbtn_'+qid;btn.textContent='Έλεγχος';btn.onclick=()=>doOpen(qid,q.ans);
+      row.appendChild(inp);row.appendChild(btn);card.appendChild(row);
+    }
+    const fb=document.createElement('div');fb.className='feedback';fb.id='fb_'+qid;card.appendChild(fb);
+    const hr=document.createElement('div');hr.className='hint-row';
+    const hb=document.createElement('button');hb.className='hint-btn';hb.textContent='Υπόδειξη';hb.onclick=()=>document.getElementById('hc_'+qid).classList.toggle('show');
+    const hc=document.createElement('div');hc.className='hint-content';hc.id='hc_'+qid;hc.textContent=q.hint;
+    hr.appendChild(hb);hr.appendChild(hc);card.appendChild(hr);main.appendChild(card);
+  });
+  const rw=document.createElement('div');rw.className='reset-wrap';rw.innerHTML='<button class="reset-btn" onclick="resetAll()">🔄 Επαναφορά</button>';main.appendChild(rw);
+}
+function doMC(qid,chosen,correct,optsEl){if(document.getElementById('fb_'+qid).textContent)return;optsEl.querySelectorAll('.opt-btn').forEach((b,i)=>{b.disabled=true;if(i===correct)b.classList.add('correct');else if(i===chosen)b.classList.add('wrong');});const ok=chosen===correct;showFB(qid,ok,ok?'✓ Σωστά! Μπράβο!':'✗ Λάθος. Σωστή: '+String.fromCharCode(945+correct)+').');record(ok);}
+function doOpen(qid,answers){if(document.getElementById('fb_'+qid).textContent)return;const inp=document.getElementById('inp_'+qid);const val=norm(inp.value);if(!val){inp.focus();return;}const ok=answers.map(a=>norm(a)).includes(val);inp.disabled=true;const btn=document.getElementById('cbtn_'+qid);if(btn)btn.disabled=true;showFB(qid,ok,ok?'✓ Σωστά! Μπράβο!':'✗ Λάθος. Σωστή: '+answers[0]);record(ok);}
+function showFB(qid,ok,msg){const fb=document.getElementById('fb_'+qid);fb.textContent=msg;fb.className='feedback '+(ok?'ok':'err');}
+function record(ok){ans++;if(ok)cor++;else wr++;document.getElementById('sc-c').textContent=cor;document.getElementById('sc-w').textContent=wr;document.getElementById('sc-t').textContent=ans;document.getElementById('sc-p').textContent=(ans>0?Math.round(cor/ans*100):0)+'%';document.getElementById('prog').style.width=Math.round(ans/TOTAL*100)+'%';}
+function resetAll(){cor=0;wr=0;ans=0;buildUI();document.getElementById('sc-c').textContent=0;document.getElementById('sc-w').textContent=0;document.getElementById('sc-t').textContent=0;document.getElementById('sc-p').textContent='0%';document.getElementById('prog').style.width='0%';}
+buildUI();
+</script>
+<footer>19ος Πανελλήνιος Μαθητικός Διαγωνισμός «Παιχνίδι και Μαθηματικά» — Ελληνική Μαθηματική Εταιρεία 2025</footer>
+</body>
+</html>
